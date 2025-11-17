@@ -60,7 +60,10 @@ export function useOpeningTrainer(initialRepertoire: Opening[]) {
       .filter((entry) => entry.score < 0.7 || entry.stats.attempts < 3),
   )
 
-  const currentSide = computed<PlayerColor>(() => activeOpening.value?.side ?? 'white')
+  const currentSide = computed<PlayerColor>(() => {
+    const turn = board.value.turn()
+    return turn === 'w' ? 'white' : 'black'
+  })
 
   function bootstrapStats() {
     const snapshot: TrainerProgress = {}
